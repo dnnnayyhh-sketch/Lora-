@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>دعوة زفاف | Layan & Youssef</title>
+
+  <!-- معاينة رابط واتساب (تظهر عند إرسال الرابط للضيوف) -->
+  <meta property="og:title" content="دعوة زفاف | Layan & Youssef">
+  <meta property="og:description" content="الخميس 17 ديسمبر 2026 — يسعدنا حضوركم لتكتمل فرحتنا">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --cream-dark: #F2EBE0;
+      --card-bg: #FFFFFF;
+      --ink: #1C1B1A;
+      --ink-soft: #5C554E;
+      --champagne: #C5AE91;
+      --border-soft: rgba(197, 174, 145, 0.35);
+      --shadow-lux: 0 18px 45px rgba(28, 27, 26, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream); color: var(--ink);
+      font-family: 'Cairo', sans-serif; overflow-x: hidden;
+      max-width: 480px; margin: 0 auto; position: relative;
+      box-shadow: 0 0 60px rgba(0,0,0,0.08); min-height: 100vh;
+    }
+    body.locked { overflow: hidden; height: 100vh; }
+
+    .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+    .font-serif-en { font-family: 'Cormorant Garamond', serif; }
+    .font-amiri { font-family: 'Amiri', serif; }
+
+    /* شاشة الغلاف الأولى (فتح الدعوة) */
+    #splashCover {
+      position: fixed; inset: 0; z-index: 999; max-width: 480px; margin: 0 auto;
+      background: linear-gradient(to bottom, rgba(24,20,17,0.52), rgba(24,20,17,0.72)),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 68px 24px 56px; color: #fff; text-align: center;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #splashCover.opened { opacity: 0; transform: scale(1.06); pointer-events: none; }
+    .splash-top { font-size: 0.9rem; letter-spacing: 2px; color: rgba(255,255,255,0.88); font-weight: 400; }
+    .splash-names { font-size: 3.7rem; line-height: 1.05; text-shadow: 0 4px 20px rgba(0,0,0,0.35); margin: 10px 0; }
+    .splash-amp { display: block; font-size: 1.8rem; color: var(--champagne); margin: 2px 0; }
+    .splash-date { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; letter-spacing: 4px; color: rgba(255,255,255,0.9); margin-top: 12px; }
+    .btn-open-invite {
+      background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.55); color: #fff;
+      padding: 13px 42px; border-radius: 40px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.5px;
+    }
+    .btn-open-invite:active { transform: scale(0.96); background: rgba(255,255,255,0.28); }
+
+    /* زر الموسيقى العائم */
+    #musicBtn {
+      position: fixed; bottom: 20px; left: 18px; z-index: 200;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(28, 27, 26, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      display: none; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+
+    /* القسم 1: الهيرو الرومانسي */
+    .hero-section {
+      min-height: 92vh; position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; text-align: center;
+      padding: 40px 26px 64px; color: #fff;
+      background: linear-gradient(to bottom, rgba(20,17,15,0.25) 0%, rgba(20,17,15,0.5) 55%, rgba(20,17,15,0.88) 100%),
+                  url('https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=85') center/cover no-repeat;
+    }
+    .hero-ayah { font-size: 1.35rem; color: #F5E6D3; margin-bottom: 16px; letter-spacing: 0.5px; }
+    .hero-names { font-size: 3.4rem; line-height: 1.05; margin-bottom: 14px; }
+    .hero-sub { font-size: 0.92rem; color: rgba(255,255,255,0.88); line-height: 1.8; max-width: 310px; }
+    .scroll-hint { margin-top: 28px; opacity: 0.7; animation: bounce 1.8s infinite; font-size: 0.75rem; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+    /* تنسيق الأقسام العام وحركة الظهور */
+    section.sec { padding: 54px 22px; text-align: center; position: relative; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .en-tag { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 2.5px; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 4px; }
+    .ar-title { font-family: 'Amiri', serif; font-size: 2rem; color: var(--ink); font-weight: 700; margin-bottom: 24px; }
+
+    .lux-card {
+      background: var(--card-bg); border-radius: 20px; padding: 30px 20px;
+      box-shadow: var(--shadow-lux); border: 1px solid var(--border-soft); position: relative;
+    }
+        /* التقويم (موعدنا) */
+    .cal-month { font-family: 'Amiri', serif; font-size: 1.55rem; font-weight: 700; color: var(--ink); }
+    .cal-year { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--ink-soft); letter-spacing: 2px; margin-bottom: 18px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 4px; font-size: 0.82rem; align-items: center; }
+    .cal-head { color: var(--ink-soft); font-size: 0.72rem; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid #EFEAE2; margin-bottom: 6px; }
+    .cal-day { height: 34px; display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 600; position: relative; }
+    .cal-day.wedding-day { color: #fff; font-weight: 700; }
+    .cal-day.wedding-day svg { position: absolute; width: 34px; height: 34px; fill: var(--ink); z-index: 0; animation: pulseHeart 1.8s infinite; }
+    .cal-day.wedding-day span { position: relative; z-index: 1; font-size: 0.8rem; }
+    @keyframes pulseHeart { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    /* بطاقة الدعوة الرسمية */
+    .formal-bg {
+      background: linear-gradient(135deg, #EAE0D2 0%, #FAF6F0 50%, #E7DCCB 100%);
+      padding: 58px 22px;
+    }
+    .formal-card {
+      background: #FCF9F4; border-radius: 16px; padding: 34px 20px;
+      box-shadow: 0 22px 50px rgba(28, 27, 26, 0.14);
+      border: 1px solid var(--champagne); position: relative;
+    }
+    .formal-card::after {
+      content: ""; position: absolute; inset: 8px; border: 1px solid rgba(197, 174, 145, 0.45);
+      border-radius: 10px; pointer-events: none;
+    }
+    .families-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; }
+
+    /* تفاصيل الحفل */
+    .detail-item { padding: 14px 0; border-bottom: 1px solid #F3EEE6; }
+    .detail-item:last-of-type { border-bottom: none; margin-bottom: 14px; }
+    .detail-icon { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.6; margin-bottom: 6px; }
+    .detail-lbl { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 2px; }
+    .detail-val { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+    .btn-black {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; background: var(--ink); color: #fff; text-decoration: none;
+      padding: 13px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+      border: none; cursor: pointer; transition: opacity 0.25s;
+    }
+    .btn-black:active { opacity: 0.85; }
+
+    /* العد التنازلي */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 26px; direction: ltr; }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; font-weight: 600; color: var(--ink); line-height: 1; }
+    .cd-lbl { font-size: 0.74rem; color: var(--ink-soft); margin-top: 4px; }
+
+    /* برنامج الحفل (Timeline) */
+    .timeline-wrap { position: relative; padding: 10px 0; }
+    .timeline-wrap::before {
+      content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%;
+      width: 1px; background: var(--champagne); transform: translateX(-50%);
+    }
+    .tl-row { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; margin-bottom: 22px; position: relative; }
+    .tl-row:last-child { margin-bottom: 0; }
+    .tl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin: 0 auto; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--champagne); z-index: 2; }
+    .tl-box { padding: 0 10px; }
+    .tl-time { font-size: 0.74rem; color: var(--ink-soft); }
+    .tl-name { font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+
+    /* الملاحظات */
+    .note-line { padding: 12px 0; font-size: 0.9rem; color: var(--ink); border-bottom: 1px dashed rgba(197,174,145,0.4); }
+    .note-line:last-child { border-bottom: none; color: var(--ink-soft); font-size: 0.84rem; }
+
+    /* نموذج تأكيد الحضور (RSVP) */
+    .rsvp-bow { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); width: 58px; height: 58px; }
+    .form-lbl { display: block; text-align: right; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 600; }
+    .form-input {
+      width: 100%; background: var(--cream); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 11px 14px; font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem; color: var(--ink); outline: none; margin-bottom: 16px;
+    }
+    .form-input:focus { border-color: var(--ink); }
+    .rsvp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .choice-card {
+      border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 8px;
+      cursor: pointer; background: #fff; color: var(--ink); transition: all 0.25s;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700;
+    }
+    .choice-card.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .choice-icon { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
+    /* الخاتمة */
+    .outro-section {
+      min-height: 62vh; position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 60px 24px 40px; color: #fff;
+      background: linear-gradient(to bottom, var(--cream) 0%, rgba(28,24,20,0.35) 26%, rgba(20,17,15,0.85) 100%),
+                  url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85') center/cover no-repeat;
+    }
+    .outro-divider { width: 70px; height: 1px; background: rgba(255,255,255,0.55); margin: 14px auto; }
+    .designer-credit { margin-top: 38px; font-size: 0.72rem; color: rgba(255,255,255,0.68); letter-spacing: 0.5px; }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- شاشة الغلاف الأولى -->
+  <div id="splashCover">
+    <div class="splash-top">دعوة زفاف</div>
+    <div>
+      <div class="splash-names font-script">
+        <span class="bride-en">Layan</span>
+        <span class="splash-amp">&amp;</span>
+        <span class="groom-en">Youssef</span>
+      </div>
+      <div class="splash-date" id="splashDateText">17 . 12 . 2026</div>
+    </div>
+    <button class="btn-open-invite" onclick="openInvitation()">فتح الدعوة</button>
+  </div>
+
+  <!-- مشغل الصوت الخلفي (يمكنك استبدال الرابط بأي ملف MP3 لاحقاً) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_d1718ab41b.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicBtn" onclick="toggleMusic()" aria-label="الصوت">
+    <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+    <svg id="iconSoundOff" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+  </button>
+
+  <!-- 1. قسم الهيرو -->
+  <header class="hero-section">
+    <div class="hero-ayah font-amiri">﴿ وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ﴾</div>
+    <div class="hero-names font-script">
+      <span class="bride-en">Layan</span> <span style="font-size:2rem; color:var(--champagne);">&amp;</span> <span class="groom-en">Youssef</span>
+    </div>
+    <p class="hero-sub">قلبان جمعهما الله على الخير، ويسعدهما أن تشاركوهم فرحة العمر</p>
+    <div class="scroll-hint">مرّر للأسفل ↓</div>
+  </header>
+
+  <!-- 2. التقويم (موعدنا) -->
+  <section class="sec reveal">
+    <div class="en-tag">Save The Date</div>
+    <h2 class="ar-title">موعدنا</h2>
+    <div class="lux-card">
+      <!-- فيونكة زينة رقيقة -->
+      <svg style="position:absolute; top:-18px; left:18px; width:46px; height:46px;" viewBox="0 0 64 64" fill="none">
+        <path d="M32 30 C22 18, 8 20, 12 31 C15 39, 26 36, 32 32 Z" fill="#D8C6AE"/>
+        <path d="M32 30 C42 18, 56 20, 52 31 C49 39, 38 36, 32 32 Z" fill="#C5AE91"/>
+        <path d="M30 33 L20 52 L26 50 L32 36 Z" fill="#C5AE91"/>
+        <path d="M34 33 L44 52 L38 50 L32 36 Z" fill="#B59B7B"/>
+        <circle cx="32" cy="31" r="4" fill="#A68B6B"/>
+      </svg>
+      <div class="cal-month" id="calMonthName">ديسمبر</div>
+      <div class="cal-year" id="calYearNum">2026</div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. بطاقة الدعوة الرسمية -->
+  <section class="formal-bg reveal">
+    <div class="formal-card">
+      <p class="font-amiri" style="font-size:1.1rem; color:var(--ink-soft); margin-bottom:8px;">بسم الله الرحمن الرحيم</p>
+      <p class="font-amiri" style="font-size:0.95rem; color:var(--ink-soft); margin-bottom:14px;">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+      <p style="font-size:0.84rem; color:var(--ink-soft);">يتشرف</p>
+      <div class="families-row">
+        <div id="fam1">السيد عبد الله الأحمد</div>
+        <div id="fam2">السيد عادل العلي</div>
+      </div>
+      <p style="font-size:0.86rem; color:var(--ink-soft); margin-bottom:10px;">بدعوتكم لحضور حفل زفاف</p>
+      <div class="font-script" style="font-size:2.9rem; color:var(--ink); line-height:1.1; margin:10px 0;">
+        <span class="bride-en">Layan</span><br>
+        <span style="font-size:1.4rem; color:var(--champagne);">&amp;</span><br>
+        <span class="groom-en">Youssef</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--ink-soft); margin:14px 0 8px;">وبحضوركم تكتمل الفرحة وتزدان المسرات</p>
+      <p class="font-amiri" style="font-size:1.1rem; font-weight:700; color:var(--ink);" id="formalDateText">الخميس 17 ديسمبر 2026</p>
+    </div>
+  </section>
+
+  <!-- 4. تفاصيل الحفل -->
+  <section class="sec reveal">
+    <div class="en-tag">Details</div>
+    <h2 class="ar-title">تفاصيل الحفل</h2>
+    <div class="lux-card">
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <div class="detail-lbl">التاريخ</div>
+        <div class="detail-val" id="detDate">الخميس 17 ديسمبر 2026</div>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <div class="detail-lbl">الوقت</div>
+        <div class="detail-val" id="detTime">8:30 مساءً</div>
+      </div>
+      <div class="detail-item">
+        <svg class="detail-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <div class="detail-lbl">المكان</div>
+        <div class="detail-val" id="detVenue">قاعة فندق الفور سيزونز</div>
+        <div style="font-size:0.8rem; color:var(--ink-soft);" id="detCity">دمشق، سوريا</div>
+      </div>
+      <button class="btn-black" onclick="openVenueMap()">عرض الموقع على الخريطة</button>
+    </div>
+  </section>
+
+  <!-- 5. العد التنازلي -->
+  <section class="sec reveal" style="padding-top:20px;">
+    <div class="en-tag">CountDown</div>
+    <h2 class="ar-title" style="margin-bottom:10px;">العد التنازلي</h2>
+    <div class="countdown-grid">
+      <div><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">يوم</div></div>
+      <div><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">ساعة</div></div>
+      <div><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">دقيقة</div></div>
+      <div><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">ثانية</div></div>
+    </div>
+    <!-- رسمة سيارة الزفاف الكلاسيكية -->
+    <svg width="160" height="70" viewBox="0 0 200 85" fill="none" style="opacity:0.85;">
+      <path d="M35 58 L42 36 C46 26, 62 22, 85 22 L120 22 C138 22, 150 32, 158 42 L175 46 C182 48, 185 53, 185 58 Z" stroke="#1C1B1A" stroke-width="2" fill="#FFFFFF"/>
+      <path d="M62 25 L56 42 L100 42 L100 25 Z" fill="#FAF6F0" stroke="#C5AE91" stroke-width="1.5"/>
+      <path d="M106 25 L106 42 L145 42 L134 27 Z" fill="#FAF6F0" stroke="#C5AE91" stroke-width="1.5"/>
+      <circle cx="62" cy="60" r="11" fill="#1C1B1A"/><circle cx="62" cy="60" r="5" fill="#FAF6F0"/>
+      <circle cx="150" cy="60" r="11" fill="#1C1B1A"/><circle cx="150" cy="60" r="5" fill="#FAF6F0"/>
+      <path d="M22 44 C18 40, 12 44, 17 50 L22 55 L27 50 C32 44, 26 40, 22 44 Z" fill="#C5AE91"/>
+      <path d="M10 34 C8 31, 4 34, 7 38 L10 41 L13 38 C16 34, 12 31, 10 34 Z" fill="#1C1B1A"/>
+    </svg>
+  </section>
+
+  <!-- 6. برنامج الحفل -->
+  <section class="sec reveal">
+    <div class="en-tag">Timeline</div>
+    <h2 class="ar-title">برنامج الحفل</h2>
+    <div class="lux-card">
+      <div class="timeline-wrap" id="timelineBox"></div>
+    </div>
+  </section>
+
+  <!-- 7. الملاحظات -->
+  <section class="sec reveal">
+    <div class="lux-card" style="background:rgba(255,255,255,0.88);">
+      <div class="en-tag">Kindly Note</div>
+      <h2 class="ar-title" style="margin-bottom:14px;">ملاحظات</h2>
+      <div class="note-line">نرجو تأكيد الحضور أو الاعتذار في النموذج أدناه</div>
+      <div class="note-line">نعتذر عن اصطحاب الأطفال</div>
+      <div class="note-line">نرجو عدم التصوير أثناء الحفل</div>
+      <div class="note-line">شاكرين لكم حسن تفهمكم</div>
+    </div>
+  </section>
+
+  <!-- 8. تأكيد الحضور (RSVP) -->
+  <section class="sec reveal">
+    <h2 class="ar-title" style="margin-bottom:6px;">وجودكم يكمل فرحتنا</h2>
+    <p style="font-size:0.84rem; color:var(--ink-soft); margin-bottom:34px;" id="rsvpDeadlineText">نرجو تأكيد حضوركم قبل 11/12/2026</p>
+
+    <div class="lux-card" style="padding-top:38px;">
+      <!-- فيونكة سوداء فاخرة أعلى الكارت -->
+      <svg class="rsvp-bow" viewBox="0 0 64 64" fill="none">
+        <path d="M32 28 C20 14, 6 18, 10 30 C13 38, 25 35, 32 30 Z" fill="#1C1B1A"/>
+        <path d="M32 28 C44 14, 58 18, 54 30 C51 38, 39 35, 32 30 Z" fill="#2E2C2A"/>
+        <path d="M30 31 L18 54 L25 51 L32 34 Z" fill="#1C1B1A"/>
+        <path d="M34 31 L46 54 L39 51 L32 34 Z" fill="#2E2C2A"/>
+        <circle cx="32" cy="29" r="4.5" fill="#111"/>
+      </svg>
+
+      <div id="rsvpFormView">
+        <label class="form-lbl">الاسم</label>
+        <input type="text" id="guestName" class="form-input" placeholder="اكتب اسمك الكريم هنا">
+
+        <label class="form-lbl">هل ستشاركوننا الفرحة؟</label>
+        <div class="rsvp-choices">
+          <div class="choice-card active" id="chYes" onclick="selectRsvp('سأحضر بكل سرور')">
+            <div class="choice-icon">✓</div>
+            <span>سأحضر بكل سرور</span>
+          </div>
+          <div class="choice-card" id="chNo" onclick="selectRsvp('أعتذر عن الحضور')">
+            <div class="choice-icon">✕</div>
+            <span>أعتذر عن الحضور</span>
+          </div>
+        </div>
+
+        <label class="form-lbl">كلمة للعروسين (اختياري)</label>
+        <textarea id="guestMsg" class="form-input" rows="2" placeholder="ألف مبروك ودامت أفراحكم..."></textarea>
+
+        <button class="btn-black" onclick="submitRsvp()">إرسال الرد</button>
+      </div>
+
+      <div id="rsvpThanksView" style="display:none; padding:16px 6px;">
+        <div style="width:44px; height:44px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:1.2rem;">✓</div>
+        <h3 class="font-amiri" style="font-size:1.7rem; margin-bottom:6px;">شكراً لك</h3>
+        <div id="thanksGuestName" class="font-serif-en" style="font-size:1.45rem; font-style:italic; color:var(--ink-soft); margin-bottom:10px;"></div>
+        <p style="font-size:0.86rem; color:var(--ink-soft); margin-bottom:18px;">وصلنا ردّك، وننتظرك لتكتمل فرحتنا</p>
+        <button class="btn-black" style="background:#25D366;" onclick="sendRsvpWhatsApp()">تأكيد الإرسال عبر واتساب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. الخاتمة -->
+  <footer class="outro-section">
+    <div class="font-script" style="font-size:3rem; line-height:1.1;">
+      <span class="bride-en">Layan</span> <span style="font-size:1.7rem; color:var(--champagne);">&amp;</span> <span class="groom-en">Youssef</span>
+    </div>
+    <div class="outro-divider"></div>
+    <div class="font-serif-en" style="font-size:1rem; letter-spacing:2px; font-style:italic; opacity:0.9;">And here our forever begins</div>
+    <div class="designer-credit">تصميم دعوات زفاف إلكترونية تفاعلية • أيهم الدنحى</div>
+  </footer>
+    <script>
+    // =======================================================
+    // لوحة تعديل بيانات العرسان (عدّل هنا لأي زبون جديد بدقيقتين)
+    // =======================================================
+    const CONFIG = {
+      brideEn: "Layan",
+      groomEn: "Youssef",
+      family1: "السيد عبد الله الأحمد",
+      family2: "السيد عادل العلي",
+      dateISO: "2026-12-17T20:30:00",
+      dateDisplayAr: "الخميس 17 ديسمبر 2026",
+      dateSplash: "17 . 12 . 2026",
+      calMonthAr: "ديسمبر",
+      calYear: 2026,
+      calMonthIndex: 11, // 0=يناير ... 11=ديسمبر
+      weddingDay: 17,
+      timeAr: "8:30 مساءً",
+      venueName: "قاعة فندق الفور سيزونز",
+      venueCity: "دمشق، سوريا",
+      venueMapQuery: "Four Seasons Hotel Damascus",
+      rsvpDeadline: "11/12/2026",
+      whatsappNumber: "963995382496", // رقم استلام ردود الضيوف بدون +
+      timeline: [
+        { time: "8:30 مساءً", title: "استقبال الضيوف" },
+        { time: "9:30 مساءً", title: "زفة العروسين" },
+        { time: "10:30 مساءً", title: "العشاء" },
+        { time: "11:30 مساءً", title: "قطع كعكة الزفاف" },
+        { time: "12:30 صباحاً", title: "ختام الحفل" }
+      ]
+    };
+
+    let selectedStatus = "سأحضر بكل سرور";
+    let lastGuestData = { name: "", status: "", msg: "" };
+    let isPlaying = false;
+
+    // تعبئة البيانات تلقائياً في الصفحة
+    function initPage() {
+      document.querySelectorAll(".bride-en").forEach(el => el.textContent = CONFIG.brideEn);
+      document.querySelectorAll(".groom-en").forEach(el => el.textContent = CONFIG.groomEn);
+      document.getElementById("splashDateText").textContent = CONFIG.dateSplash;
+      document.getElementById("fam1").textContent = CONFIG.family1;
+      document.getElementById("fam2").textContent = CONFIG.family2;
+      document.getElementById("formalDateText").textContent = CONFIG.dateDisplayAr;
+      document.getElementById("detDate").textContent = CONFIG.dateDisplayAr;
+      document.getElementById("detTime").textContent = CONFIG.timeAr;
+      document.getElementById("detVenue").textContent = CONFIG.venueName;
+      document.getElementById("detCity").textContent = CONFIG.venueCity;
+      document.getElementById("rsvpDeadlineText").textContent = `نرجو تأكيد حضوركم قبل ${CONFIG.rsvpDeadline}`;
+      buildCalendar();
+      buildTimeline();
+      startCountdown();
+      setupRevealObserver();
+    }
+
+    // بناء التقويم تلقائياً مع القلب الأسود على يوم الزفاف
+    function buildCalendar() {
+      document.getElementById("calMonthName").textContent = CONFIG.calMonthAr;
+      document.getElementById("calYearNum").textContent = CONFIG.calYear;
+      const daysHead = ["سبت", "أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة"];
+      const grid = document.getElementById("calendarGrid");
+      let html = daysHead.map(d => `<div class="cal-head">${d}</div>`).join("");
+
+      const firstDayJS = new Date(CONFIG.calYear, CONFIG.calMonthIndex, 1).getDay(); // 0=Sun..6=Sat
+      const startOffset = (firstDayJS + 1) % 7; // تحويل ليبدأ الأسبوع من السبت
+      const daysInMonth = new Date(CONFIG.calYear, CONFIG.calMonthIndex + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        if (d === CONFIG.weddingDay) {
+          html += `<div class="cal-day wedding-day"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>${d}</span></div>`;
+        } else {
+          html += `<div class="cal-day">${d}</div>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    // بناء برنامج الحفل بالتناوب يمين ويسار
+    function buildTimeline() {
+      document.getElementById("timelineBox").innerHTML = CONFIG.timeline.map((item, idx) => {
+        const rightSide = idx % 2 === 0 ? `<div class="tl-box" style="text-align:left;"><div class="tl-time">${item.time}</div><div class="tl-name">${item.title}</div></div>` : `<div></div>`;
+        const leftSide = idx % 2 !== 0 ? `<div class="tl-box" style="text-align:right;"><div class="tl-time">${item.time}</div><div class="tl-name">${item.title}</div></div>` : `<div></div>`;
+        return `<div class="tl-row">${rightSide}<div class="tl-dot"></div>${leftSide}</div>`;
+      }).join("");
+    }
+
+    // العد التنازلي المباشر
+    function startCountdown() {
+      const target = new Date(CONFIG.dateISO).getTime();
+      const tick = () => {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // فتح الدعوة وتشغيل الموسيقى
+    function openInvitation() {
+      document.getElementById("splashCover").classList.add("opened");
+      document.body.classList.remove("locked");
+      document.getElementById("musicBtn").style.display = "flex";
+      const audio = document.getElementById("bgMusic");
+      audio.volume = 0.45;
+      audio.play().then(() => { isPlaying = true; updateSoundIcon(); }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      if (isPlaying) { audio.pause(); isPlaying = false; }
+      else { audio.play().catch(() => {}); isPlaying = true; }
+      updateSoundIcon();
+    }
+
+    function updateSoundIcon() {
+      document.getElementById("iconSoundOn").style.display = isPlaying ? "block" : "none";
+      document.getElementById("iconSoundOff").style.display = isPlaying ? "none" : "block";
+    }
+
+    // فتح موقع الصالة على الخريطة
+    function openVenueMap() {
+      const url = "https://maps.google.com/?q=" + encodeURIComponent(CONFIG.venueMapQuery);
+      window.open(url, "_blank");
+    }
+
+    // نموذج تأكيد الحضور
+    function selectRsvp(status) {
+      selectedStatus = status;
+      document.getElementById("chYes").classList.toggle("active", status === "سأحضر بكل سرور");
+      document.getElementById("chNo").classList.toggle("active", status === "أعتذر عن الحضور");
+    }
+
+    function submitRsvp() {
+      const name = document.getElementById("guestName").value.trim();
+      const msg = document.getElementById("guestMsg").value.trim();
+      if (!name) { alert("يرجى كتابة اسمك الكريم أولاً."); return; }
+      lastGuestData = { name, status: selectedStatus, msg };
+      document.getElementById("thanksGuestName").textContent = name;
+      document.getElementById("rsvpFormView").style.display = "none";
+      document.getElementById("rsvpThanksView").style.display = "block";
+    }
+
+    function sendRsvpWhatsApp() {
+      let text = `*رد على دعوة زفاف ${CONFIG.brideEn} & ${CONFIG.groomEn}*\n\n*الاسم:* ${lastGuestData.name}\n*الحالة:* ${lastGuestData.status}`;
+      if (lastGuestData.msg) text += `\n*رسالة للعروسين:* ${lastGuestData.msg}`;
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    // حركة الظهور السلس أثناء التمرير
+    function setupRevealObserver() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
